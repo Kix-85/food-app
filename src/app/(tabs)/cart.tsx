@@ -70,13 +70,22 @@
 // }
 
 // export default Cart
-import { View, Text } from 'react-native'
+import { useCartStore } from '@/store/cart.store'
+import { View, Text, FlatList } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const cart = () => {
+  const { items, getTotalItems, getTotalPrice } = useCartStore();
+
+  const totalItems = getTotalItems();
+  const totalPrice = getTotalPrice();
   return (
-    <View>
-      <Text>cart</Text>
-    </View>
+    <SafeAreaView className='bg-white h-full'>
+      <FlatList 
+        data= {items}
+        renderItem=
+      />
+    </SafeAreaView>
   )
 }
 
